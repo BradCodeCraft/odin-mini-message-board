@@ -1,0 +1,108 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+main {
+  padding: 0 20px;
+}
+
+.navigation-bar {
+  background-color: darkgoldenrod;
+}
+
+.navigation-bar ul {
+  width: 100%;
+  padding: 10px 40px;
+
+  display: flex;
+  justify-content: flex-end;
+  gap: 40px;
+
+  font-size: 2.2rem;
+  font-weight: bold;
+
+  list-style-type: none;
+}
+
+a,
+a:active {
+  color: black;
+
+  text-decoration: none;
+}
+
+h1 {
+  font-size: 2.2rem;
+}
+
+.message {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 10px;
+
+  padding: 0 10px;
+  margin: 20px 0;
+
+  font-size: 1.2rem;
+}
+
+.message-message {
+  font-size: 1.6rem;
+}
+
+.message-date {
+  text-align: right;
+}
+
+.message-author {
+  padding: 0 20px;
+}
+
+.new-message-form,
+.edit-message-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  margin: 0 auto;
+
+  max-width: 500px;
+}
+
+.new-message-form label,
+.edit-message-form label {
+  font-size: 1.6rem;
+}
+
+.new-message-form input,
+.new-message-form textarea,
+.edit-message-form input,
+.edit-message-form textarea {
+  font-size: 1.2rem;
+
+  padding: 5px;
+}
+
+.new-message-form button {
+  width: 250px;
+
+  padding: 5 10px;
+  margin: 0 auto;
+
+  font-size: 1.4rem;
+
+  border-radius: 20px;
+
+  cursor: pointer;
+}
+
+.new-message-form button:active {
+  transform: scale(0.9);
+}

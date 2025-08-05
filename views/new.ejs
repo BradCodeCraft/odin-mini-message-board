@@ -1,0 +1,37 @@
+<html>
+  <head>
+    <title>
+      Mini Message Board
+    </title>
+    <link rel="stylesheet" href="/styles.css"/>
+  </head>
+
+  <body>
+    <header>
+      <%- include("./navigationBar.ejs") %>
+    </header>
+
+    <main>
+      <h1>
+        New Message
+      </h1>
+
+      <form class="new-message-form" action="/new" method="POST">
+        <label for="name">
+          Name
+        </label>
+        <input type="text" id="name" name="name" required />
+
+        <label for="message">
+          Message
+        </label>
+        <textarea id="message" name="message" cols="32" rows="8" required></textarea>
+
+        <button type="submit">
+          Create
+        </button>
+      </form>
+    </main> 
+  </body>
+</html>
+

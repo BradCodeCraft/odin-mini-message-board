@@ -1,0 +1,55 @@
+<html>
+  <head>
+    <title>
+      Mini Message Board
+    </title>
+    <link rel="stylesheet" href="/styles.css"/>
+  </head>
+
+  <body>
+    <header>
+      <%- include("./navigationBar.ejs") %>
+    </header>
+
+    <main>
+      <h1>
+        Message id <%= message.id %>
+      </h1>
+
+      <form class="edit-message-form">
+        <label for="author">
+          Author
+        </label>
+        <input 
+          type="text"
+          id="author"
+          name="author"
+          value=<%= message.author %>
+          disabled 
+        />
+
+        <label for="date-added">
+          Posted date
+        </label>
+        <input 
+          type="text"
+          id="date-added"
+          name="date-added"
+          value=<%= message.added %>
+          disabled 
+        />
+        
+        <label for="message">
+          Message
+        </label>
+        <textarea 
+          id="message" 
+          name="message"
+          cols="32"
+          rows="10" 
+          disabled
+        ><%= message.message %></textarea> 
+      </form>
+    </main>
+  </body>
+</html>
