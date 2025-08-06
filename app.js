@@ -1,7 +1,10 @@
 import express from "express";
 import path from "node:path";
-import { data, getMessageById } from "./data.js";
-import { formatDate } from "./utils.js";
+import {
+  getAllMessages,
+  getMessageById,
+  postNewMessage,
+} from "./db/queries.js";
 
 const app = express();
 const PORT = 8080;
@@ -11,8 +14,9 @@ app.set("view engine", "ejs");
 app.use(express.static(path.join(process.cwd(), "public")));
 app.use(express.urlencoded({ extended: true }));
 
-app.route("/").get((req, res) => {
-  res.render("index", { messages: data, formatDate: formatDate });
+app.route("/").get(async (req, res) => {
+  const data = await getAllMessages();
+  res.render("index", { messages: data });
 });
 
 app
@@ -20,14 +24,9 @@ app
   .get((req, res) => {
     res.render("new");
   })
-  .post((req, res) => {
-    const { name, message } = req.body;
-    data.push({
-      id: data.length,
-      message: message,
-      author: name,
-      added: new Date(),
-    });
+  .post(async (req, res) => {
+    const { content, author } = req.body;
+    await postNewMessage(author, content);
     res.redirect("/");
   });
 
@@ -35,7 +34,7 @@ app.route("/:id").get(async (req, res) => {
   const { id } = req.params;
 
   try {
-    const message = await getMessageById(parseInt(id));
+    const message = await getMessageById(id);
 
     if (!message) {
       res

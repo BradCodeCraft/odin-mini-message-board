@@ -53,16 +53,13 @@ h1 {
   font-size: 1.2rem;
 }
 
-.message-message {
+.message-content {
   font-size: 1.6rem;
-}
-
-.message-date {
-  text-align: right;
 }
 
 .message-author {
   padding: 0 20px;
+  text-align: right;
 }
 
 .new-message-form,

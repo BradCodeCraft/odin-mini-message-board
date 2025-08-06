@@ -28,27 +28,16 @@
           disabled 
         />
 
-        <label for="date-added">
-          Posted date
-        </label>
-        <input 
-          type="text"
-          id="date-added"
-          name="date-added"
-          value=<%= message.added %>
-          disabled 
-        />
-        
-        <label for="message">
+        <label for="content">
           Message
         </label>
         <textarea 
-          id="message" 
-          name="message"
+          id="content" 
+          name="content"
           cols="32"
           rows="10" 
           disabled
-        ><%= message.message %></textarea> 
+        ><%= message.content %></textarea> 
       </form>
     </main>
   </body>

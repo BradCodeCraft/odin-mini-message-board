@@ -17,13 +17,9 @@
       </h1>
 
       <% messages.map(message => { %>
-        <a href=<%= `/messages/${message.id}` %> class="message">
-          <p class="message-message">
-            <%= message.message %>
-          </p>
-
-          <p class="message-date">
-            <em>posted on <%= formatDate(message.added) %></em>
+        <a href="<%= `/${message.id}` %>" class="message">
+          <p class="message-content">
+            <%= message.content %>
           </p>
 
           <p class="message-author">
